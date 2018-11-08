@@ -25,6 +25,7 @@ ScrapperMin will interpretes DownloadFile.txt script which resides in the Script
 Note that when you are using Linux or macOS, remember that the case is sensitive which including the ScrapperMin executable, script file, and the Scripts folder and you will need to set the executable to have Execute permission. For example when using Linux x64 machine, you need to
 
 > chmod +x ScrapperMinLinux64
+
 > ./ScrapperMinLinux64 DownloadFile.txt
 
 The first syntax is to mark the file as executable and second syntax is to execute the file providing the script name which is in the Scripts folder and this folder is at the same level of ScrapperMinLinux64.
