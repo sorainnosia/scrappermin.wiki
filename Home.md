@@ -4,6 +4,8 @@ ScrapperMin is also a parser that evaluate or interprets a script which contains
 
 For example, ScrapperMin has a default script name OpenLoad.txt which when interpreted will login to OpenLoad.co website and upload a file to the user account and the script returns a shared url of the file. OpenLoad.co is a website that host video files just like Youtube.
 
+> ScrapperMin.exe OpenLoad.txt email@email.com password c:\Downloads\test.mp4
+
 Developer can write ScrapperMin script and then execute ScrapperMin to interprete the script which has process to automate operating a website, the syntax command the developer can use is the built-in ScrapperMin commands and is called the standard library of ScrapperMin.
 
 The standard library contains commands to automate web process such as uploading/downloading file, sending POST command such as logging in, logout, posting text (single or multiple lines), and also containing commands to parse HTML and get only the intended text.
