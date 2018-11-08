@@ -36,5 +36,7 @@ You can pass this args.txt to the script file by having -File= on second argumen
 
 This means that sample.txt script will get 3 arguments and the third arguments is having multiple lines. Each argument has [param] on top of it, so in this example the 3 argument are "username", "password" and the final third argument is a string with multiple lines
 "Arguments with multiple lines, line 1
+
 Arguments with multiple lines, line 2
+
 Arguments with multiple lines, line 3"
