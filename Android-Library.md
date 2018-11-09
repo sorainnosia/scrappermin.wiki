@@ -14,7 +14,7 @@ To solve this problem, I have added a function name SingleJoin, which receives m
 
 To pass multiple parameter, join all the parameter with a unique string, for example '|blabla123|', the same for the return, the return is actually an array of string but in this case it returns single string which joins all the strings using join argument, example
 
-> wc.SingleJoin("WC_MethodPage('https://www.google.com')", "argument1|blabla123|argument2", "|blabla123|")
+> wc.SingleJoin("WC_MethodPage('https://www.google.com');", "argument1|blabla123|argument2", "|blabla123|")
 
 for example it returns
 
