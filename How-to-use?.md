@@ -9,13 +9,13 @@ In command line, navigate to the path where ScrapperMin.exe and Scripts folder e
 > ScrapperMin.exe DownloadFile.txt
 
 in Linux x64
-> ScrapperMinLinux64 DownloadFile.txt
+> ./ScrapperMinLinux64 DownloadFile.txt
 
 Please note that the CASE IS SENSITIVE on Linux and macOS. When your script requires parameters you will execute
 > ScrapperMin.exe OpenLoad.txt email password c:\Downloads\test.mp4
 
 in Linux x64
-> ScrapperMinLinux64 OpenLoad.txt email password c:\Downloads\test.mp4
+> ./ScrapperMinLinux64 OpenLoad.txt email password c:\Downloads\test.mp4
 
 Replace the email and password with your account in http://openload.co and replace the path for file to upload with the file path in your machine. Do note openload.co is only accepting video files.
 
