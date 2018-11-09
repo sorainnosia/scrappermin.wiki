@@ -17,6 +17,8 @@ Please note that the CASE IS SENSITIVE on Linux and macOS. When your script requ
 > ScrapperMin.exe OpenLoad.txt email password c:\Downloads\test.mp4
 
 in Linux x64
+> chmod +x ScrapperMinLinux64
+
 > ./ScrapperMinLinux64 OpenLoad.txt email password c:\Downloads\test.mp4
 
 Replace the email and password with your account in http://openload.co and replace the path for file to upload with the file path in your machine. Do note openload.co is only accepting video files.
