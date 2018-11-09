@@ -10,6 +10,7 @@ In command line, navigate to the path where ScrapperMin.exe and Scripts folder e
 
 in Linux x64
 > chmod +x ScrapperMinLinux64
+
 > ./ScrapperMinLinux64 DownloadFile.txt
 
 Please note that the CASE IS SENSITIVE on Linux and macOS. When your script requires parameters you will execute
