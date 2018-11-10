@@ -25,7 +25,7 @@ The MethodPage function has 4 parameters, the url, the Http Method (either GET/P
 
 The POST string is stored in variable PS, and now its time for us to send this POST string back to server to do the login
 
-`SET('PG2', WC_MethodPage('https://www.furk.net/api/login/login', 'POST', GET('PS'), 'referer=www.furk.net'));
+`SET('PG2', WC_MethodPage('https://www.furk.net/api/login/login', 'POST', GET('PS'), 'referer=www.furk.net'));`
 
 Here we call WC_MethodPage which is a method to send POST information to server if the second argument is POST, we can know the url of the login by analysing using F12 on chrome or firefox to see the url get calls when we click the login button (remember to check Preserve Log). We pass the information after filling username and password to the server, the result of the server respond will be stored at PG2.
 
