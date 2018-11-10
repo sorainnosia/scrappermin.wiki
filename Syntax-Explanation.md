@@ -49,7 +49,7 @@ Saves above script as HorriblesFurk.txt in Scripts folder and you can run
 
 Whether it display successful login or fail will depends on correct username/password on Furk.net website. Assuming you had one, you will be presented successful login information and continues to run the next script after LOG success string. Under the log successful string, writes below
 
->    SET('PGX', WC_MethodPage('https://horriblesubs.info/api.php?method=getlatest','GET', '', 'www.horriblesubs.info'));
+>    SET('PGX', WC_MethodPage('https://horriblesubs.info/api.php?method=getlatest', 'GET', '', 'www.horriblesubs.info'));
 
 >    FOR('G', SO_TagMatch(GET('PGX'), 'href="/shows/', '"'),
 
