@@ -27,7 +27,7 @@ The MethodPage function has 4 parameters, the url, the Http Method (either GET/P
 
 The POST string is stored in variable PS, and now its time for us to send this POST string back to server to do the login
 
-SET('PG2', WC_MethodPage('https://www.furk.net/api/login/login', 'POST', GET('PS'), 'referer=www.furk.net'));
+> SET('PG2', WC_MethodPage('https://www.furk.net/api/login/login', 'POST', GET('PS'), 'referer=www.furk.net'));
 
 Here we call WC_MethodPage which is a method to send POST information to server if the second argument is POST, we can know the url of the login by analysing using F12 on chrome or firefox to see the url get calls when we click the login button (remember to check Preserve Log). We pass the information after filling username and password to the server, the result of the server respond will be stored at PG2.
 
@@ -95,7 +95,7 @@ Whether it display successful login or fail will depends on correct username/pas
 
 The next script will use MethodPage again but this time it will get from horriblesubs.info website, the return html is stored inside PGX. Then we see this script
 
-SO_TagMatch(GET('PGX'), '/shows/', '"'
+> SO_TagMatch(GET('PGX'), '/shows/', '"')
 
 SO_TagMatch is part of String Operations class which officially call StringOps which it expose TagMatch function which is one of the function from a list of functions, the full list of functions can be read from docs.html documentation.
 
