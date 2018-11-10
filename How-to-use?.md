@@ -26,14 +26,22 @@ Replace the email and password with your account in http://openload.co and repla
 This means that the script OpenLoad.txt requires 3 arguments, which is the username of OpenLoad.co and the password and also the path to a file. This file will be used by OpenLoad.txt and upload it to the website, since the website is a video hosting site, the file must be a video file.
 
 If for example you are using a script that requires an argument to have multiple lines, it is impossible to pass it via command line, then what you will need is to create arguments file, which is a text file and for example name it args.txt, with content inside
-[param]
-username
-[param]
-password
-[param]
-Arguments with multiple lines, line 1
-Arguments with multiple lines, line 2
-Arguments with multiple lines, line 3
+
+> [param]
+
+> username
+
+> [param]
+
+> password
+
+> [param]
+
+> Arguments with multiple lines, line 1
+
+> Arguments with multiple lines, line 2
+
+> Arguments with multiple lines, line 3
 
 You can pass this args.txt to the script file by having -File= on second argument
 > ScrapperMin.exe sample.txt -File=args.txt
