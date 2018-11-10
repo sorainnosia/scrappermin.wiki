@@ -1,6 +1,7 @@
 ScrapperMin is a scripting language that is similar with C language, except that everything is a function call including assigning variable. A variable can contains a single String or an array of String. The syntax is written in text file and saves it inside Scripts folder of where ScrapperMin executable is
 
 `SET('varA', 'I am John');`
+
 `SET('varA', 'I am John';'My full name is John Kenedy');`
 
 The second sample assign varA with two strings, two strings can be come an array with only seprating it with semicolon.
@@ -17,6 +18,7 @@ The art of Web Scraping is by analysing the FORM tag of HTML and get the require
 Example of login into http://furk.net
 
 `SET('PG', WC_MethodPage('https://www.furk.net', 'GET', '', ''));`
+
 `SET('PS', 'login={PARAM0}&pwd={PARAM1}&url=&social_uid=', ''));`
 
 First the PG is assigned with value from WC_MethodPage. WC stands for Web Client, which contains all functions related to Web Client such as MethodPage. The real class name of WC is CookieWebClient, you can read the docs.html documentation of CookieWebclient to know what functions it exposed for your usage.
@@ -32,7 +34,9 @@ Here we call WC_MethodPage which is a method to send POST information to server 
 After this, we need to check whether PG2 contains any string information that indicates we have successfully login
 
 `IF (GET('PG2'), 'CONTAINS', 'status":"ok"',`
+
    `LOG('Successful Login Furk');`
+
 `, EXIT('Invalid Furk Login'));`
 
 IF syntax has 5 parameters, first is the operand 1, second the operator, continues with operand 2, then script to call if evaluation is true, then script to call if evaluation is false.
@@ -46,26 +50,48 @@ Saves above script as HorriblesFurk.txt in Scripts folder and you can run
 Whether it display successful login or fail will depends on correct username/password on Furk.net website. Assuming you had one, you will be presented successful login information and continues to run the next script after LOG success string. Under the log successful string, writes below
 
 `   SET('PGX', WC_MethodPage('https://horriblesubs.info/api.php?method=getlatest', 'GET', '', 'www.horriblesubs.info'));`
+
    `FOR('G', SO_TagMatch(GET('PGX'), 'href="/shows/', '"'),`
+
        `SET('SHOW', JOIN('', 'https://horriblesubs.info/shows/', GET('G'), '/'));`
+
        `SET('PG2', WC_MethodPage(GET('SHOW'), 'GET', '', 'www.horriblesubs.info'));`
+
+
        `SET('SHOWID', SO_TagMatch(GET('PG2'), 'hs_showid = ', ';'));`
+
        `SET('SHOW2', JOIN('', 'https://horriblesubs.info/api.php?method=getshows&type=show&showid=', GET('SHOWID')));`
+
        `SET('PG3', WC_MethodPage(GET('SHOW2'), 'GET', '', 'www.horriblesubs.info'));`
+
        `SET('URLS', SO_TagMatch(GET('PG3'), 'https://nyaa.si/view/', '/torrent'));`
+
        `FOR('H', GET('URLS'),`
+
           `SET('URL', JOIN('', 'https://nyaa.si/view/', GET('H'), '/torrent'));`
+
           `IF ('URL', '=', '', PASS(),`
+
              `IF (SO_IsInFile('horriblesubs.txt', GET('URL')), '=', '0',`
+
                 `SET('X', JOIN('', 'url', '=', GET('URL'), '&', 'notify', '=', '1','&','file','='));`
+
                 `SET('PG4', WC_MethodPage('https://www.furk.net/api/dl/add', 'POST', GET('X'), ''));`
+
                 `IF(GET('PG4'), 'CONTAINS', '"status":"ok"',`
+
                    `SO_AppendToFile('horriblesubs.txt', GET('URL'));`
+
                    `LOG(FORMAT('Success adding {0}', GET('URL')));`
+
                 `, LOG(FORMAT('Fail adding {0}==web==={1}', GET('URL'), GET('PG4'))));`
-             `, PASS());`
+ 
+            `, PASS());`
+
           `);`
+
        `);          `
+
    `);`
 
 The next script will use MethodPage again but this time it will get from horriblesubs.info website, the return html is stored inside PGX. Then we see this script
@@ -83,6 +109,7 @@ If full string is like above, it will return array containing abc and def.
 The return of TagMatch is filled as second parameter of FOR statement (loop). The first parameter of FOR will be the variable name that store the string for each of the string it found on second parameter, the third parameter will be the script to execute.
 
 `   FOR('G', SO_TagMatch(GET('PGX'), 'href="/shows/', '"'),`
+
        `SET('SHOW', JOIN('', 'https://horriblesubs.info/shows/', GET('G'), '/'));`
 
 Above will get all shows published from Horriblesubs.info and loop each of the show url and store it in G. Then since G contains other dirty information, we need to Join it again using Join statement
@@ -92,6 +119,7 @@ Above will get all shows published from Horriblesubs.info and loop each of the s
 Join takes first argument as the join by string and second two last list of strings will be joined by the join by into single string. Example of abc will return https://horriblesubs.info/shows/abc/
 
 `       SET('PG2', WC_MethodPage(GET('SHOW'), 'GET', '', 'www.horriblesubs.info'));`
+
        `SET('SHOWID', SO_TagMatch(GET('PG2'), 'hs_showid = ', ';'));`
 
 Now we have the show url stored inside 'SHOW' variable, then we crawl to that page with GET http request, and find the show id in order to get the list of episodes url. When we examine the html of the show url, we found out that the show url is stored inside syntax
@@ -103,23 +131,37 @@ So we get in between "hs_showid = " and ";" using TagMatch and saves the result 
 When we examine the Network tab of Developer Tools, we realise that it needs to call another url to get the show torrent url. So we use
 
 `       SET('SHOW2', JOIN('', 'https://horriblesubs.info/api.php?method=getshows&type=show&showid=', GET('SHOWID')))'`
+
        `SET('PG3', WC_MethodPage(GET('SHOW2'), 'GET', '', 'www.horriblesubs.info'));`
+ 
        `SET('URLS', SO_TagMatch(GET('PG3'), 'https://nyaa.si/view/', '/torrent'));`
 
 We JOIN the full url string with the showid with empty string (means appending) and save into SHOW2 variable and crawl the website and save the html into PG3. Then we find all string in that surrounded by "https://nyaa.si/view/" with "/torrent" because the actual url example is "https://nyaa.si/view/1092715/torrent". We get all the torrents number and saves into URLS variable
 
        `FOR('H', GET('URLS'),`
+
           `SET('URL', JOIN('', 'https://nyaa.si/view/', GET('H'), '/torrent'));`
+
           `IF ('URL', '=', '', PASS(),`
+
              `IF (SO_IsInFile('horriblesubs.txt', GET('URL')), '=', '0',`
+
                 `SET('X', JOIN('', 'url', '=', GET('URL'), '&', 'notify', '=', '1','&','file','='));`
+
                 `SET('PG4', WC_MethodPage('https://www.furk.net/api/dl/add', 'POST', GET('X'), ''));`
+
                 `IF(GET('PG4'), 'CONTAINS', '"status":"ok"',`
+
                    `SO_AppendToFile('horriblesubs.txt', GET('URL'));`
-                   `LOG(FORMAT('Success adding {0}', GET('URL')));`
-                `, LOG(FORMAT('Fail adding {0}==web==={1}', GET('URL'), GET('PG4'))));`
+ 
+                  `LOG(FORMAT('Success adding {0}', GET('URL')));`
+ 
+               `, LOG(FORMAT('Fail adding {0}==web==={1}', GET('URL'), GET('PG4'))));`
+
              `, PASS());`
+
           `);`
+
        `);`    
 
 We loop the partial torrent id and then set each of the torrent id joined by the full url and saves it into URL variable
