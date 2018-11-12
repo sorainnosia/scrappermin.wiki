@@ -1,7 +1,9 @@
 ScrapperMin is a scripting language that is similar with C language, except that everything is a function call including assigning variable. A variable can contains a single String or an array of String. The syntax is written in text file and saves it inside Scripts folder of where ScrapperMin executable is
 
-```SET('varA', 'I am John');
-SET('varA', 'I am John';'My full name is John Kenedy');```
+```
+SET('varA', 'I am John');
+SET('varA', 'I am John';'My full name is John Kenedy');
+```
 
 The second sample assign varA with two strings, two strings can be come an array with only seprating it with semicolon.
 ScrapperMin language specialise itself for the purpose of Web Scraping, doing POST/GET to website. It supports loops (for/while), conditional if, string operations, or web client operations. It is built using .NET/Java and Go that comes with libraries for web scrapping. The script can run the ready made functions to enable fast creation of Web Bot. Some sample of what it could do
