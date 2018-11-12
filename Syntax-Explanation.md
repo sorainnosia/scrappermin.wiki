@@ -18,8 +18,10 @@ The art of Web Scraping is by analysing the FORM tag of HTML and get the require
 
 Example of login into http://furk.net
 
-```SET('PG', WC_MethodPage('https://www.furk.net', 'GET', '', ''));
-SET('PS', 'login={PARAM0}&pwd={PARAM1}&url=&social_uid=', ''));```
+```
+SET('PG', WC_MethodPage('https://www.furk.net', 'GET', '', ''));
+SET('PS', 'login={PARAM0}&pwd={PARAM1}&url=&social_uid=', ''));
+```
 
 First the PG is assigned with value from WC_MethodPage. WC stands for Web Client, which contains all functions related to Web Client such as MethodPage. The real class name of WC is CookieWebClient, you can read the docs.html documentation of CookieWebclient to know what functions it exposed for your usage.
 
@@ -33,9 +35,11 @@ Here we call WC_MethodPage which is a method to send POST information to server 
 
 After this, we need to check whether PG2 contains any string information that indicates we have successfully login
 
-```IF (GET('PG2'), 'CONTAINS', 'status":"ok"',
+```
+IF (GET('PG2'), 'CONTAINS', 'status":"ok"',
     LOG('Successful Login Furk');
-, EXIT('Invalid Furk Login'));```
+, EXIT('Invalid Furk Login'));
+```
 
 IF syntax has 5 parameters, first is the operand 1, second the operator, continues with operand 2, then script to call if evaluation is true, then script to call if evaluation is false.
 
