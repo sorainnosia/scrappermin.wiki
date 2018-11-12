@@ -8,7 +8,6 @@ The second argument will be the list of strings the script requires. In this cas
 
 > public void ReadFromFile(String filename)
 > {
->     // implement your own reading from filename method
 >     return "WC_MethodPage('https://www.google.com', 'POST', 'username={PARAM0}&password={PARAM1}', '');";
 > }
 
