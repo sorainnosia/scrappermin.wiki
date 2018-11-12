@@ -15,7 +15,7 @@ The second argument will be the list of strings the script requires. In this cas
 public String[] Execute(String[] args)
 {
     String separator = "|blabla123|";
-    String script = ReadFromFile('google.txt');
+    String script = ReadFromFile("google.txt");
 
     ScrapperMinLib.ScrapperMin sm = ScrapperMinLib.ScrapperMinLib.initSM();
     String result = sm.SingleJoin(script, String.join(separator, args), separator);
